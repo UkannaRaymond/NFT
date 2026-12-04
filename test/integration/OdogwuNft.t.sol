@@ -21,10 +21,7 @@ contract OdogwuNftTest is Test {
         string memory expectedName = "Odogwu";
         string memory actualName = odogwuNft.name();
 
-        assert(
-            keccak256(abi.encodePacked(expectedName)) ==
-                keccak256(abi.encodePacked(actualName))
-        );
+        assert(keccak256(abi.encodePacked(expectedName)) == keccak256(abi.encodePacked(actualName)));
         // assertEq(odogwuNft.name(), "Odogwu");
     }
 
@@ -32,10 +29,7 @@ contract OdogwuNftTest is Test {
         string memory expectedSymbol = "ODG";
         string memory actualSymbol = odogwuNft.symbol();
 
-        assert(
-            keccak256(abi.encodePacked(expectedSymbol)) ==
-                keccak256(abi.encodePacked(actualSymbol))
-        );
+        assert(keccak256(abi.encodePacked(expectedSymbol)) == keccak256(abi.encodePacked(actualSymbol)));
         // assertEq(odogwuNft.symbol(), "ODG");
     }
 
@@ -44,9 +38,6 @@ contract OdogwuNftTest is Test {
         odogwuNft.mintNFT(ODG1);
 
         assert(odogwuNft.balanceOf(USER) == 1);
-        assert(
-            keccak256(abi.encodePacked(ODG1)) ==
-                keccak256(abi.encodePacked(odogwuNft.tokenURI(0)))
-        );
+        assert(keccak256(abi.encodePacked(ODG1)) == keccak256(abi.encodePacked(odogwuNft.tokenURI(0))));
     }
 }

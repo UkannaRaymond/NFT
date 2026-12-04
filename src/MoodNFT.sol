@@ -20,10 +20,7 @@ contract MoodNft is ERC721 {
 
     mapping(uint256 => Mood) private s_tokenIdToMood;
 
-    constructor(
-        string memory sadSvgImageURI,
-        string memory happySvgImageURI
-    ) ERC721("Moon NFT", "MN") {
+    constructor(string memory sadSvgImageURI, string memory happySvgImageURI) ERC721("Moon NFT", "MN") {
         s_tokenCounter = 0;
         s_sadSvgImageURI = sadSvgImageURI;
         s_happySvgImageURI = happySvgImageURI;
@@ -53,9 +50,7 @@ contract MoodNft is ERC721 {
         return "data:application/json;base64,";
     }
 
-    function tokenURI(
-        uint256 tokenId
-    ) public view override returns (string memory) {
+    function tokenURI(uint256 tokenId) public view override returns (string memory) {
         _requireOwned(tokenId);
 
         string memory imageURI;
@@ -66,24 +61,21 @@ contract MoodNft is ERC721 {
             imageURI = s_sadSvgImageURI;
         }
 
-        return
-            string(
-                abi.encodePacked(
-                    _baseURI(),
-                    Base64.encode(
-                        bytes(
-                            abi.encodePacked(
-                                '{"name":"',
-                                name(),
-                                '", "description":"An NFT that reflects the owners mood.",',
-                                '"attributes":[{"trait_type":"moody","value":100}],',
-                                '"image":"',
-                                imageURI,
-                                '"}'
-                            )
-                        )
+        return string.concat(
+            _baseURI(),
+            Base64.encode(
+                bytes(
+                    string.concat(
+                        '{"name":"',
+                        name(),
+                        '", "description":"An NFT that reflects the owners mood.",',
+                        '"attributes":[{"trait_type":"moody","value":100}],',
+                        '"image":"',
+                        imageURI,
+                        '"}'
                     )
                 )
-            );
+            )
+        );
     }
 }

@@ -17,19 +17,9 @@ contract MoodNftTest is Test {
         string memory happySvg = vm.readFile("images/dynamicNft/happy.svg");
         string memory sadSvg = vm.readFile("images/dynamicNft/sad.svg");
 
-        happySvgURI = string(
-            abi.encodePacked(
-                "data:image/svg+xml;base64,",
-                Base64.encode(bytes(happySvg))
-            )
-        );
+        happySvgURI = string(abi.encodePacked("data:image/svg+xml;base64,", Base64.encode(bytes(happySvg))));
 
-        sadSvgURI = string(
-            abi.encodePacked(
-                "data:image/svg+xml;base64,",
-                Base64.encode(bytes(sadSvg))
-            )
-        );
+        sadSvgURI = string(abi.encodePacked("data:image/svg+xml;base64,", Base64.encode(bytes(sadSvg))));
 
         moodNft = new MoodNft(sadSvgURI, happySvgURI);
     }
